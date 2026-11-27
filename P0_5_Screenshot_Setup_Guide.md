@@ -6,10 +6,12 @@
 
 ## What This Covers
 
-There are two different ways to get a project open in MCUXpresso, and this project series actually uses both:
+> **UPDATE: you no longer import anything.** The demo folders are now plain code files you copy and paste into a project you create yourself (see `P0_3_Setup_and_Walkthrough.md` Section 8.0). **Only part 1 below, creating a new project with the SDK wizard, applies to you.** Part 2 (importing `01_led_blink_demo/` as a Makefile project) described an older setup, and the `armgcc/` build folder it relied on no longer exists, so skip it. It is left in this document only because the screenshots are still a useful picture of what the IDE looks like.
 
-1. **Creating a brand-new project from scratch**, via the SDK wizard. This is what every project in the series (P1 through the capstones) has you do: one new project per session, then you copy logic in from `demo_code/` reference folders.
-2. **Importing an existing folder as a project directly**, which is the one thing P0's `demo_code/01_led_blink_demo/` needs, since (as `P0_3_Setup_and_Walkthrough.md` Section 8 explains) that folder is the deliberate exception in this series kept independently buildable.
+There were two different ways to get a project open in MCUXpresso:
+
+1. **Creating a brand-new project from scratch**, via the SDK wizard. **This is the one you use, for every project in the series.** You create one new project, then paste the step-by-step code from `demo_code/` into it.
+2. **Importing an existing folder as a project directly.** This is the old way P0's `01_led_blink_demo/` was opened. Not used any more.
 
 Both are shown below with real screenshots, in the order they actually happened.
 

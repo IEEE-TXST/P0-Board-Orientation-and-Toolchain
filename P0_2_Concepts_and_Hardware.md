@@ -106,7 +106,7 @@ Use this as the script for the "walk through schematic callouts" portion of WS1.
 
 1. **SDA USB connector**, nearest the board edge, labeled `SDA`. This is the only port used for programming today, and it's the one that talks to the OpenSDA chip described in Section 1.
 2. **USB target connector**, the second, identical-looking USB connector. Not used in P0; used starting with Capstone 4B (USB HID), where the target chip itself becomes a USB device.
-3. **Reset button**, used only to enter OpenSDA bootloader mode (Section 7); not needed for normal flashing.
+3. **Reset button**. Press it while connected to restart the target program, for example to see the UART startup message again. Holding it while connecting is a separate action that enters OpenSDA bootloader mode (Section 7).
 4. **RGB LED**, small tri-color package near the center of the board. This is what the blink demo drives.
 5. **SW1 push button**, labeled on silkscreen. Used starting P1.
 6. **Accelerometer (FXOS8700CQ)**, small IC on the underside or top side of the board depending on revision. Point out that it talks over the two I2C pins already broken out on the headers, so you don't need extra wiring to use it in P1.

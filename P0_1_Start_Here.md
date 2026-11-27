@@ -5,7 +5,7 @@
 **Track:** Embedded Systems | **Difficulty:** Beginner | **Sessions:** 1 (WS1, Sep 3, 2026)
 **Applies to:** All 8 groups (24 members)
 **Companion documents:** *IEEE TXST Project Developer Guideline* (standards this manual follows), *TXST IEEE FRDM-KL26Z Project Specification*, `SETUP_LOG.md` (verified OpenSDA bootloader procedure, referenced in Section 7)
-**Demo code:** see `demo_code/` in this project's folder
+**Demo code:** see `demo_code/` in this project's folder. These are step-by-step code files with the explanation written inside them; see `demo_code/README.md`.
 
 ---
 
@@ -24,7 +24,9 @@ Section numbers (0-17) are kept consistent across all 4 files, so "see Section 8
 
 ## How to Use This Manual
 
-This manual is a reference, not required reading. The session itself is hands-on: flash the board, look at it, write some code, ask a leader when something breaks.
+**Your main guide is the code file itself.** Every demo in `demo_code/` is a step-by-step file: the code is already in it but switched off, and you turn on one step at a time, run it, and do a small exercise. The explanation of each step is written right there above the code, so you can follow along without this manual open. Start with `demo_code/README.md`, and Section 8 below for the project setup.
+
+This manual is a reference, not required reading. The session itself is hands-on: flash the board, look at it, work through the step-by-step code, ask a leader when something breaks.
 
 Members should open these files when they hit something they don't understand, not read them top to bottom before starting. That's the whole point of writing them: so nobody is stuck waiting on a leader when the answer is already here.
 
@@ -55,7 +57,7 @@ So don't rush this session. A member who deeply understands *why* dragging a fil
 By the end of this session, every member has:
 
 - A working MCUXpresso IDE and SDK install.
-- A board running a pre-built LED blink demo, flashed by their own hand.
+- A board blinking an LED, flashed by their own hand, from a step-by-step code file they switched on one piece at a time.
 - A working mental model of what's physically on the board and where.
 - A UART "hello world" they wrote themselves, printing their name and a per-chip board ID, running on a serial terminal on their own laptop.
 
