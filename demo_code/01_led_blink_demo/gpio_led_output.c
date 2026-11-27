@@ -67,7 +67,7 @@
  *    Lines starting with  //  are code that is switched off. Those are the
  *    only lines you ever turn on.
  *
- *  If you get stuck, the manual (P0_3_Setup_and_Walkthrough.md) has the
+ *  If you get stuck, the manual (docs/P0_3_Setup_and_Walkthrough.md) has the
  *  long version. You should not need it for this file.
  * ========================================================================== */
 

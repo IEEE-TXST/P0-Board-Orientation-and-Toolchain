@@ -16,15 +16,18 @@ Every member's board powers on, blinks, and prints a UART message they wrote the
 
 ## Repo layout
 
-- `P0_1_Start_Here.md`, `P0_2_Concepts_and_Hardware.md`, `P0_3_Setup_and_Walkthrough.md`, `P0_4_Reference.md`: the Project Manual, split into four files. Start with file 1. The code files in `demo_code/` are your main guide now, with the explanation written inside them; the manual is background and a fallback if you get stuck.
+- [`P0_Project_Manual.pdf`](P0_Project_Manual.pdf): the whole Project Manual in one file, for reading or printing.
+- [`docs/`](docs/): the same manual as four Markdown files, `P0_1_Start_Here.md` through `P0_4_Reference.md`. Start with file 1. The code files in `demo_code/` are your main guide now, with the explanation written inside them; the manual is background and a fallback if you get stuck. It also holds `P0_5_Screenshot_Setup_Guide.md`, the project setup shown in screenshots.
 - `demo_code/01_led_blink_demo/`: a step-by-step code file for the LED blink in Section 8. The code is in the file but switched off; you turn on one step at a time and do a small exercise at each. Paste it into a new wizard project, along with this folder's `pin_mux.c`.
 - `demo_code/02_uart_hello_world_reference/`: a step-by-step code file for the UART hello world in Section 9.
 - `demo_code/README.md`: how to use any of the step-by-step files.
-- `SETUP_LOG.md`: verified OpenSDA bootloader update and firmware flashing procedure (Linux and macOS).
+- `docs/SETUP_LOG.md`: verified OpenSDA bootloader update and firmware flashing procedure (Linux and macOS).
 
 ## Getting started
 
-Read `P0_1_Start_Here.md` first, then follow `P0_3_Setup_and_Walkthrough.md` step by step.
+**Manual:** [open the PDF](P0_Project_Manual.pdf), or [read it here on GitHub](docs/P0_1_Start_Here.md).
+
+Read [`P0_1_Start_Here.md`](docs/P0_1_Start_Here.md) first, then follow [`P0_3_Setup_and_Walkthrough.md`](docs/P0_3_Setup_and_Walkthrough.md) step by step.
 
 ## Watch and build
 
