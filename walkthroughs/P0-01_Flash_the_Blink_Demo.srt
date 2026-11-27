@@ -1,0 +1,720 @@
+1
+00:00:00,500 --> 00:00:07,860
+See that little blue light? On, off, on, off. Nothing magical is happening.
+
+2
+00:00:08,360 --> 00:00:13,760
+Someone told this board exactly what to do, and in a few minutes that someone is
+
+3
+00:00:13,760 --> 00:00:14,840
+going to be you.
+
+4
+00:00:15,340 --> 00:00:20,300
+You don't need to know any programming yet. We'll go one small step at a time.
+
+5
+00:00:20,800 --> 00:00:24,716
+After each step we'll stop and check what the board does. If something goes wrong,
+
+6
+00:00:24,716 --> 00:00:26,960
+that's normal, and I'll show you where to look.
+
+7
+00:00:27,960 --> 00:00:33,189
+This is the FRDM-KL26Z board. See this small black square? That's the
+
+8
+00:00:33,189 --> 00:00:36,600
+microcontroller. Think of it as a tiny brain.
+
+9
+00:00:37,100 --> 00:00:42,620
+It does only what your instructions say, and it does them very, very fast.
+
+10
+00:00:43,120 --> 00:00:49,540
+There are two USB ports, and they look like twins. Read the tiny letters printed on
+
+11
+00:00:49,540 --> 00:00:52,480
+the board. We want the one marked SDA.
+
+12
+00:00:52,980 --> 00:00:57,124
+That's the door we use to send our program in. Plug into the other one and your
+
+13
+00:00:57,124 --> 00:00:59,380
+computer won't be able to load the program.
+
+14
+00:00:59,880 --> 00:01:05,130
+This is the Reset button. It tells the brain, 'start again from the beginning.' And
+
+15
+00:01:05,130 --> 00:01:08,040
+this tiny square near the middle is our light.
+
+16
+00:01:08,540 --> 00:01:10,940
+It has red, green and blue hiding inside it.
+
+17
+00:01:11,440 --> 00:01:17,570
+You need three things: the board, a USB cable that can carry data, and a computer
+
+18
+00:01:17,570 --> 00:01:19,840
+with MCUXpresso IDE installed.
+
+19
+00:01:20,340 --> 00:01:25,628
+Some cables only charge, so if your computer never notices the board, try another
+
+20
+00:01:25,628 --> 00:01:26,020
+cable.
+
+21
+00:01:27,020 --> 00:01:33,892
+This program is MCUXpresso IDE. It's our workshop: where we write instructions and
+
+22
+00:01:33,892 --> 00:01:35,820
+send them to the board.
+
+23
+00:01:36,320 --> 00:01:39,920
+It looks busy, but we only need four places.
+
+24
+00:01:40,420 --> 00:01:45,386
+Top left is the Project Explorer. It's like a shelf of folders. Your files live
+
+25
+00:01:45,386 --> 00:01:45,700
+here.
+
+26
+00:01:46,200 --> 00:01:50,280
+Bottom left is the Quickstart Panel. These are the big helpful buttons.
+
+27
+00:01:50,780 --> 00:01:53,580
+The big middle area is where you read and write code.
+
+28
+00:01:54,080 --> 00:01:58,832
+And down here is the Console. The computer talks back to you here. When something
+
+29
+00:01:58,832 --> 00:02:00,240
+breaks, look here first.
+
+30
+00:02:01,240 --> 00:02:07,866
+In the Quickstart Panel, bottom left, click Create a new C/C++ project. Use this
+
+31
+00:02:07,866 --> 00:02:08,280
+link.
+
+32
+00:02:08,780 --> 00:02:13,649
+The File menu has choices with similar names that make an empty project with nothing
+
+33
+00:02:13,649 --> 00:02:14,460
+for our board.
+
+34
+00:02:14,960 --> 00:02:19,817
+A window called SDK Wizard opens. SDK means a box of ready-made code from the
+
+35
+00:02:19,817 --> 00:02:21,520
+company that made the chip.
+
+36
+00:02:22,020 --> 00:02:27,780
+Click the picture of our board, frdmkl26z. Then click Next.
+
+37
+00:02:28,280 --> 00:02:35,766
+Now let's fill in this page together. At the top, Project name. The picture says
+
+38
+00:02:35,766 --> 00:02:38,760
+Demo_Project. You type P0_Blink.
+
+39
+00:02:39,260 --> 00:02:51,005
+Under Device Packages, choose MKL26Z128VLH4. That long name is the exact chip on
+
+40
+00:02:51,005 --> 00:02:52,620
+your board.
+
+41
+00:02:53,120 --> 00:02:58,899
+Under Board, choose Default board files. Under Project Type, choose C Project. C is
+
+42
+00:02:58,899 --> 00:03:00,640
+the language we're using.
+
+43
+00:03:01,140 --> 00:03:07,163
+Under Project Options, find SDK Debug Console and choose UART. This lets the board
+
+44
+00:03:07,163 --> 00:03:09,220
+send us text messages later.
+
+45
+00:03:09,720 --> 00:03:18,840
+Leave everything else alone, and click Finish at the bottom right.
+
+46
+00:03:19,340 --> 00:03:24,853
+Your project appeared on the shelf. Click the little arrows to open it. Inside
+
+47
+00:03:24,853 --> 00:03:26,620
+source is your main file.
+
+48
+00:03:27,120 --> 00:03:31,120
+Inside board are files that describe the board. We'll visit both.
+
+49
+00:03:32,120 --> 00:03:36,946
+Click your project once, then click Build in the Quickstart Panel. Building means
+
+50
+00:03:36,946 --> 00:03:40,760
+translating the code we can read into numbers the chip can read.
+
+51
+00:03:41,260 --> 00:03:45,900
+Look at the bottom. We want zero errors. Got it? Excellent. Your workshop works.
+
+52
+00:03:46,400 --> 00:03:51,712
+We checked this before changing anything, so if an error shows up later, we know it
+
+53
+00:03:51,712 --> 00:03:53,440
+came from a change we made.
+
+54
+00:03:54,440 --> 00:04:00,538
+Your project leader gave you a folder of lesson files. In the top menu choose File,
+
+55
+00:04:00,538 --> 00:04:01,640
+then Open File.
+
+56
+00:04:02,140 --> 00:04:09,754
+Find the folder P0 Board Orientation and Toolchain Setup, then demo code, then 01
+
+57
+00:04:09,754 --> 00:04:13,420
+led blink demo. Open gpio_led_output.c.
+
+58
+00:04:13,920 --> 00:04:18,934
+This is the original. We only copy from it. Click inside it, press Command A to
+
+59
+00:04:18,934 --> 00:04:21,600
+select everything, then Command C to copy.
+
+60
+00:04:22,100 --> 00:04:24,900
+On Windows, use Control instead of Command.
+
+61
+00:04:25,400 --> 00:04:31,741
+In the Project Explorer, open your project, then source, and double-click
+
+62
+00:04:31,741 --> 00:04:37,560
+P0_Blink.c. Click inside, press Command A, then Command V to paste.
+
+63
+00:04:38,060 --> 00:04:39,740
+Press Command S to save.
+
+64
+00:04:40,240 --> 00:04:46,746
+One more file, and this one is easy to forget. Go back to the lesson folder and open
+
+65
+00:04:46,746 --> 00:04:47,520
+pin_mux.c.
+
+66
+00:04:48,020 --> 00:04:53,521
+Copy all of it. Then, in your project, open the board folder, double-click
+
+67
+00:04:53,521 --> 00:04:56,420
+pin_mux.c, select all, paste, and save.
+
+68
+00:04:56,920 --> 00:05:03,400
+Change only the file ending in .c. Leave the one ending in .h as it is. Why?
+
+69
+00:05:03,900 --> 00:05:09,681
+Each metal leg on the chip, called a pin, can do several different jobs. This file
+
+70
+00:05:09,681 --> 00:05:11,020
+hands out the jobs.
+
+71
+00:05:11,520 --> 00:05:15,680
+Without it, the program can run with no error while the light stays dark.
+
+72
+00:05:16,180 --> 00:05:21,940
+Quick check. Your main file, pasted and saved? Pin mux, pasted and saved? Great.
+
+73
+00:05:22,940 --> 00:05:31,935
+This file is a staircase. We climb one step at a time. Text inside these big comment
+
+74
+00:05:31,935 --> 00:05:36,540
+boxes is a note for humans. Leave it alone.
+
+75
+00:05:37,040 --> 00:05:42,560
+Lines starting with two slashes are sleeping instructions. The board ignores them.
+
+76
+00:05:42,560 --> 00:05:48,080
+To wake them, select the lines and press Command slash. On Windows, Control slash.
+
+77
+00:05:48,580 --> 00:05:52,820
+The two slashes disappear. Press it again and they come back.
+
+78
+00:05:53,320 --> 00:05:59,083
+If you ever see extra slashes appear instead, press Command Z to undo, and select a
+
+79
+00:05:59,083 --> 00:06:00,680
+smaller group of lines.
+
+80
+00:06:01,680 --> 00:06:06,881
+Find the box that says Step 1, Wake up the board. Under it are three sleeping lines.
+
+81
+00:06:06,881 --> 00:06:08,800
+Select all three and wake them.
+
+82
+00:06:09,300 --> 00:06:15,651
+Imagine getting ready for school. The first line, init pins, gives every pin its
+
+83
+00:06:15,651 --> 00:06:19,620
+job. The second, boot clock, starts the heartbeat.
+
+84
+00:06:20,120 --> 00:06:25,390
+The chip does one tiny action after another to that beat. The third, debug console,
+
+85
+00:06:25,390 --> 00:06:28,120
+opens a text message line to your computer.
+
+86
+00:06:28,620 --> 00:06:33,556
+Keep them in this order. The message line needs the heartbeat to be running first.
+
+87
+00:06:33,556 --> 00:06:34,940
+Save, then click Build.
+
+88
+00:06:35,440 --> 00:06:40,240
+If you see an error, read the first one. It's usually the one causing the others.
+
+89
+00:06:41,240 --> 00:06:48,280
+Now the exciting part. Plug the cable into the SDA port, without holding Reset.
+
+90
+00:06:48,780 --> 00:06:55,970
+We set this up once. In the top menu, click Run, then Debug Configurations. On the
+
+91
+00:06:55,970 --> 00:06:59,740
+left, find GDB PEmicro Interface Debugging.
+
+92
+00:07:00,240 --> 00:07:05,370
+Right-click it and choose New Configuration. On the Main tab, set Project to P0
+
+93
+00:07:05,370 --> 00:07:05,760
+Blink.
+
+94
+00:07:06,260 --> 00:07:13,320
+For C C++ Application, browse into the Debug folder and pick the file ending in
+
+95
+00:07:13,320 --> 00:07:16,180
+.axf. That's your built program.
+
+96
+00:07:16,680 --> 00:07:26,200
+Now click the PEmicro Debugger tab. Find Device. It starts empty. Choose KL26Z128M4.
+
+97
+00:07:26,700 --> 00:07:31,241
+The spelling differs a little from what we picked earlier, and that's expected.
+
+98
+00:07:31,241 --> 00:07:32,620
+Click Apply, then Debug.
+
+99
+00:07:33,120 --> 00:07:37,963
+Watch the Console for messages about programming and verifying. If the screen asks
+
+100
+00:07:37,963 --> 00:07:39,440
+to switch views, say yes.
+
+101
+00:07:39,940 --> 00:07:44,707
+The program may stop at the very first line and wait. Press Resume, the button with
+
+102
+00:07:44,707 --> 00:07:46,660
+the yellow bar and green triangle.
+
+103
+00:07:47,160 --> 00:07:52,670
+What does the light do? Maybe nothing new, and that's correct. We haven't told it to
+
+104
+00:07:52,670 --> 00:07:53,720
+do anything yet.
+
+105
+00:07:54,220 --> 00:07:57,740
+You still did something big: you sent your own program into a chip.
+
+106
+00:07:58,240 --> 00:08:04,434
+Before the next change, press the red square, Terminate. Next time, open Debug
+
+107
+00:08:04,434 --> 00:08:09,040
+Configurations, click the setup you made, and press Debug.
+
+108
+00:08:10,040 --> 00:08:16,100
+Our board has no screen, so how can it talk? With print f. It sends words through
+
+109
+00:08:16,100 --> 00:08:18,120
+the cable to your computer.
+
+110
+00:08:18,620 --> 00:08:23,660
+Wake both lines under Step 2. The words between the quote marks are the message.
+
+111
+00:08:24,160 --> 00:08:29,680
+Those little backslash letters mean 'go to the start of a new line.' Save and build.
+
+112
+00:08:30,180 --> 00:08:34,774
+We need a window to catch the message. Open it before loading the program. On a Mac,
+
+113
+00:08:34,774 --> 00:08:35,540
+open Terminal.
+
+114
+00:08:36,040 --> 00:08:44,360
+Type ls /dev/cu.usbmodem* and press Return. Copy the name it shows.
+
+115
+00:08:44,860 --> 00:08:52,900
+Then type screen, a space, that name, a space, and 115200. On Windows, open Device
+
+116
+00:08:52,900 --> 00:08:57,900
+Manager, look under Ports, and note the COM number.
+
+117
+00:08:58,400 --> 00:09:05,665
+In PuTTY choose Serial, type that COM number, set speed to 115200, and open it.
+
+118
+00:09:05,665 --> 00:09:08,240
+115200 is the talking speed.
+
+119
+00:09:08,740 --> 00:09:13,860
+Both sides must use the same speed, like two friends agreeing how fast to talk.
+
+120
+00:09:14,360 --> 00:09:20,415
+Load the program and press Resume. Look! 'GPIO Driver example.' 'The LED is taking
+
+121
+00:09:20,415 --> 00:09:23,960
+turns to shine.' A chip just sent you a message.
+
+122
+00:09:24,460 --> 00:09:30,421
+Don't worry that it mentions a light that isn't blinking yet. That sentence is only
+
+123
+00:09:30,421 --> 00:09:30,780
+text.
+
+124
+00:09:31,280 --> 00:09:35,905
+If the window is empty, leave it open and press the Reset button. The message is
+
+125
+00:09:35,905 --> 00:09:38,160
+sent once each time the program starts.
+
+126
+00:09:38,660 --> 00:09:45,665
+Your turn. Change the words inside the quotes to your own message. Build, load, and
+
+127
+00:09:45,665 --> 00:09:46,340
+read it.
+
+128
+00:09:46,840 --> 00:09:51,840
+Your turn. Pause the video.
+
+129
+00:09:52,340 --> 00:09:58,340
+Find Step 3. There are three small groups. Wake them one group at a time. The two
+
+130
+00:09:58,340 --> 00:10:00,340
+define lines are nicknames.
+
+131
+00:10:00,840 --> 00:10:05,964
+They say, 'when I write board LED, I mean the blue one.' The next group is a wish
+
+132
+00:10:05,964 --> 00:10:06,280
+list.
+
+133
+00:10:06,780 --> 00:10:12,617
+Digital output means this pin will send a signal out. The number zero means start
+
+134
+00:10:12,617 --> 00:10:15,500
+low. So far, it's only a note in memory.
+
+135
+00:10:16,000 --> 00:10:23,440
+The last line, pin init, hands that note to the chip. Now the pin obeys.
+
+136
+00:10:23,940 --> 00:10:29,620
+Before you load it, guess. We're sending a zero. Will the light be on, or off?
+
+137
+00:10:30,120 --> 00:10:35,120
+Your turn. Pause the video.
+
+138
+00:10:35,120 --> 00:10:40,106
+It's on! Surprised? On this board, the light works backwards from what many people
+
+139
+00:10:40,106 --> 00:10:42,720
+expect. Zero turns it on. One turns it off.
+
+140
+00:10:43,220 --> 00:10:48,260
+Picture water flowing downhill. When the pin goes low, electricity has a downhill
+
+141
+00:10:48,260 --> 00:10:50,500
+path through the light, so it glows.
+
+142
+00:10:51,000 --> 00:10:57,665
+Your turn. Change the zero to a one. Guess first, then test. Put the zero back
+
+143
+00:10:57,665 --> 00:10:58,520
+afterward.
+
+144
+00:10:59,020 --> 00:11:04,020
+Your turn. Pause the video.
+
+145
+00:11:04,520 --> 00:11:10,242
+This is the moment. Select the whole Step 4 block and wake it. Then let's read it
+
+146
+00:11:10,242 --> 00:11:11,160
+like a story.
+
+147
+00:11:11,660 --> 00:11:16,940
+While one means 'keep doing this forever.' Or until the power goes away.
+
+148
+00:11:17,440 --> 00:11:23,450
+This part counts from zero to eight hundred thousand while doing nothing useful. NOP
+
+149
+00:11:23,450 --> 00:11:27,600
+means 'no operation.' It's like counting in hide and seek.
+
+150
+00:11:28,100 --> 00:11:30,340
+We're making the chip wait.
+
+151
+00:11:30,840 --> 00:11:37,956
+Volatile tells the translator, 'please keep this counting, even if it looks
+
+152
+00:11:37,956 --> 00:11:39,000
+pointless.'
+
+153
+00:11:39,500 --> 00:11:45,321
+Toggle means flip. On becomes off. Off becomes on. The odd little arrows pick out
+
+154
+00:11:45,321 --> 00:11:47,980
+our one pin from a row of thirty-two.
+
+155
+00:11:48,480 --> 00:11:54,944
+Count, flip, go back. Count, flip, go back. Why count at all? Without waiting, the
+
+156
+00:11:54,944 --> 00:11:59,200
+light flips too fast for your eyes and just looks dim.
+
+157
+00:11:59,700 --> 00:12:05,220
+And there it is. It blinks! You made that happen. Take a moment and enjoy it.
+
+158
+00:12:06,220 --> 00:12:12,409
+Find eight hundred thousand. We'll change it to two hundred thousand. Less counting.
+
+159
+00:12:12,409 --> 00:12:14,620
+Faster blink or slower? Guess.
+
+160
+00:12:15,120 --> 00:12:20,120
+Your turn. Pause the video.
+
+161
+00:12:20,120 --> 00:12:25,315
+Faster! Less waiting between flips. Now try three million. Then keep making the
+
+162
+00:12:25,315 --> 00:12:29,720
+number smaller. Can you find where your eyes stop seeing the blink?
+
+163
+00:12:30,220 --> 00:12:35,220
+Your turn. Pause the video.
+
+164
+00:12:35,720 --> 00:12:40,741
+Go back to your two nicknames. Change BLUE to RED in both lines. Change only the
+
+165
+00:12:40,741 --> 00:12:43,000
+word on the right side of each line.
+
+166
+00:12:43,500 --> 00:12:45,740
+Save, build, load. Red!
+
+167
+00:12:46,240 --> 00:12:51,926
+Now try GREEN. Hmm. Nothing. Your main code is fine. Here's a mystery for you.
+
+168
+00:12:51,926 --> 00:12:55,280
+Remember the file that hands out jobs to pins?
+
+169
+00:12:55,780 --> 00:13:03,380
+Open pin mux and look for the line about red, PTE29. Green lives on PTE31.
+
+170
+00:13:03,880 --> 00:13:09,163
+Has anyone given green its job? Try to solve it before checking the manual, section
+
+171
+00:13:09,163 --> 00:13:09,800
+8 point 2.
+
+172
+00:13:10,300 --> 00:13:14,780
+The green light can be hard to see in a bright room, so shade it with your hand.
+
+173
+00:13:15,280 --> 00:13:20,280
+Your turn. Pause the video.
+
+174
+00:13:20,780 --> 00:13:25,927
+Look at what you can do now. You created a project. You built it. You sent it into a
+
+175
+00:13:25,927 --> 00:13:26,540
+real chip.
+
+176
+00:13:27,040 --> 00:13:31,915
+You made the chip send you words. You switched on a light, made it blink, changed
+
+177
+00:13:31,915 --> 00:13:33,360
+its speed and its color.
+
+178
+00:13:33,860 --> 00:13:39,060
+Almost every gadget does a version of this: get ready once, then repeat forever.
+
+179
+00:13:39,560 --> 00:13:45,183
+Next time, we'll ask the chip to tell us something only it knows: its own ID number.
+
+180
+00:13:45,183 --> 00:13:46,120
+See you there.
+

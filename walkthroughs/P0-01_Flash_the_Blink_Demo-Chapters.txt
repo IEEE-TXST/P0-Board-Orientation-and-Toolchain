@@ -1,0 +1,15 @@
+0:00 The promise
+0:27 Meet your board
+1:26 A tour of the workshop
+2:00 Create your project
+3:31 Build before you change anything
+3:53 Bring in the lesson file
+5:22 The secret of the two slashes
+6:01 Step 1, wake up the board
+6:40 Send it to the board
+8:09 Step 2, the board says hello
+9:51 Step 3, switch on the light
+11:04 Step 4, make it blink
+12:05 Step 5, change the speed
+12:35 Step 6, change the color
+13:20 You did it

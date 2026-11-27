@@ -1,0 +1,220 @@
+1
+00:00:00,500 --> 00:00:06,124
+By the end of this video you'll see these two beautiful words: zero errors. That
+
+2
+00:00:06,124 --> 00:00:09,780
+means your computer is ready to program a real chip.
+
+3
+00:00:10,280 --> 00:00:16,278
+The board can stay in its box today. Installing things isn't the exciting part, so
+
+4
+00:00:16,278 --> 00:00:17,960
+let's make it painless.
+
+5
+00:00:18,460 --> 00:00:21,340
+Do one step, check it, then move on.
+
+6
+00:00:22,340 --> 00:00:30,146
+The app is called MCUXpresso IDE, and it's free. It comes from NXP, the company that
+
+7
+00:00:30,146 --> 00:00:31,540
+makes our chip.
+
+8
+00:00:32,040 --> 00:00:38,043
+Go to NXP's website and search for MCUXpresso IDE. You'll need a free account, and
+
+9
+00:00:38,043 --> 00:00:39,800
+your school email works.
+
+10
+00:00:40,300 --> 00:00:45,990
+Download the installer that matches your computer: Windows, Mac or Linux. Run it and
+
+11
+00:00:45,990 --> 00:00:48,700
+follow the screens. It can take a while.
+
+12
+00:00:49,200 --> 00:00:50,960
+This is a good time for a snack.
+
+13
+00:00:51,960 --> 00:00:56,036
+Open the app. It asks for a workspace. That's only a folder where your projects will
+
+14
+00:00:56,036 --> 00:00:57,880
+live, like a drawer for your drawings.
+
+15
+00:00:58,380 --> 00:01:02,940
+Pick a place you can find again, name it IEEE workspace, and click Launch.
+
+16
+00:01:03,940 --> 00:01:09,746
+Your screen may look emptier than this picture, because this one already has a
+
+17
+00:01:09,746 --> 00:01:12,500
+project. Let's learn the four places.
+
+18
+00:01:13,000 --> 00:01:19,515
+Top left, Project Explorer: your shelf of projects. Bottom left, Quickstart Panel:
+
+19
+00:01:19,515 --> 00:01:24,600
+the big helpful buttons. Middle, the editor: where code appears.
+
+20
+00:01:25,100 --> 00:01:28,060
+Bottom, the Console: where the computer reports back.
+
+21
+00:01:29,060 --> 00:01:33,780
+The app doesn't know our board yet. We hand it a toolbox called the SDK.
+
+22
+00:01:34,280 --> 00:01:40,120
+Find the tab named Installed SDKs, in the row at the bottom. Can't see it?
+
+23
+00:01:40,620 --> 00:01:45,826
+In the top menu choose Window, then Show View, then Other, and search for Installed
+
+24
+00:01:45,826 --> 00:01:46,140
+SDKs.
+
+25
+00:01:46,640 --> 00:01:55,200
+In the files your project leader gave you, find the folder SDK 2 2 0 FRDM KL26Z.
+
+26
+00:01:55,700 --> 00:02:01,696
+Inside it you should see a file ending in manifest.xml. That's the toolbox's label.
+
+27
+00:02:01,696 --> 00:02:05,380
+Drag that whole folder into the Installed SDKs tab.
+
+28
+00:02:05,880 --> 00:02:09,080
+If a box asks you to confirm, click OK.
+
+29
+00:02:09,580 --> 00:02:12,620
+Check: is the board's toolbox now in the list?
+
+30
+00:02:13,120 --> 00:02:18,120
+Your turn. Pause the video.
+
+31
+00:02:18,120 --> 00:02:23,640
+If not, make sure you dragged the folder that directly contains the manifest file.
+
+32
+00:02:24,640 --> 00:02:31,840
+In the Quickstart Panel, click Create a new C/C++ project. Use this link.
+
+33
+00:02:32,340 --> 00:02:37,040
+Similar choices in the File menu make an empty project that knows nothing about our
+
+34
+00:02:37,040 --> 00:02:37,380
+board.
+
+35
+00:02:37,880 --> 00:02:45,474
+Click the picture of the board called frdmkl26z, then Next. No picture? Your toolbox
+
+36
+00:02:45,474 --> 00:02:49,000
+isn't installed yet. Go back one scene.
+
+37
+00:02:49,500 --> 00:02:55,448
+Type the project name P0_Blink. The picture shows a different name, and yours is
+
+38
+00:02:55,448 --> 00:02:55,820
+fine.
+
+39
+00:02:56,320 --> 00:03:08,066
+Device: MKL26Z128VLH4. Board: Default board files. Project type: C Project. SDK
+
+40
+00:03:08,066 --> 00:03:11,040
+Debug Console: UART.
+
+41
+00:03:11,540 --> 00:03:14,740
+Leave the rest, and click Finish.
+
+42
+00:03:15,740 --> 00:03:21,350
+Your project is on the shelf. Click its arrow. Open source and double-click the file
+
+43
+00:03:21,350 --> 00:03:23,020
+with your project's name.
+
+44
+00:03:23,520 --> 00:03:28,962
+That's your main file, already filled with starter code. The board folder describes
+
+45
+00:03:28,962 --> 00:03:32,240
+the hardware. Look, but don't change anything yet.
+
+46
+00:03:33,240 --> 00:03:38,773
+Click your project once on the shelf. Then click Build in the Quickstart Panel. The
+
+47
+00:03:38,773 --> 00:03:40,440
+Console starts scrolling.
+
+48
+00:03:40,940 --> 00:03:43,100
+The computer is translating your code for the chip.
+
+49
+00:03:43,600 --> 00:03:51,140
+Scroll to the bottom. Build Finished. Zero errors. Now open the Debug folder on the
+
+50
+00:03:51,140 --> 00:03:54,320
+shelf. See the file ending in .axf?
+
+51
+00:03:54,820 --> 00:03:57,300
+You made that. It's a program ready for the chip.
+
+52
+00:03:58,300 --> 00:04:03,983
+One error can cause many others, so always start with the first one. And asking for
+
+53
+00:04:03,983 --> 00:04:05,900
+help is part of engineering.
+
+54
+00:04:06,900 --> 00:04:11,996
+Your computer is ready. Keep this project, because in the blink lesson we'll turn on
+
+55
+00:04:11,996 --> 00:04:14,180
+a real light with it. See you there.
+

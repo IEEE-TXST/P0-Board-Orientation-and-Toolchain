@@ -1,0 +1,172 @@
+1
+00:00:00,500 --> 00:00:05,060
+Imagine you're a chip. You have no screen, no speaker and no mouth.
+
+2
+00:00:05,660 --> 00:00:12,140
+Something has gone wrong, and you want to tell your human. What do you do?
+
+3
+00:00:12,740 --> 00:00:16,820
+You send a message, one tiny blink of electricity at a time.
+
+4
+00:00:17,920 --> 00:00:23,775
+Your code says PRINTF. That hands your words to a part of the chip called UART, the
+
+5
+00:00:23,775 --> 00:00:24,480
+mail slot.
+
+6
+00:00:25,080 --> 00:00:30,728
+A second chip on the board, running OpenSDA, picks them up and carries them down the
+
+7
+00:00:30,728 --> 00:00:31,400
+USB cable.
+
+8
+00:00:32,000 --> 00:00:37,146
+On your computer, a window called a serial terminal shows them. Think of it as an
+
+9
+00:00:37,146 --> 00:00:38,480
+inbox for your board.
+
+10
+00:00:39,580 --> 00:00:44,540
+A wire can't carry the shape of a letter. So every letter has a number.
+
+11
+00:00:45,140 --> 00:00:49,620
+Capital A is 65. Programmers often write it as hex 41.
+
+12
+00:00:50,220 --> 00:01:00,025
+The chip stores that number as eight tiny yes-or-no values called bits. For A they
+
+13
+00:01:00,025 --> 00:01:01,580
+are 01000001.
+
+14
+00:01:02,680 --> 00:01:05,960
+Here's our wire. When nobody is talking, it rests high.
+
+15
+00:01:06,560 --> 00:01:11,498
+Then it drops. That's the start bit, like knocking on a door. It means a letter is
+
+16
+00:01:11,498 --> 00:01:11,920
+coming.
+
+17
+00:01:12,520 --> 00:01:17,480
+Now the eight bits, and here's a twist: the last one on the right goes first.
+
+18
+00:01:18,080 --> 00:01:32,480
+So we send: 1, 0, 0, 0, 0, 0, 1, 0.
+
+19
+00:01:33,080 --> 00:01:39,021
+Finally the wire goes high again. That's the stop bit: this letter is finished. Ten
+
+20
+00:01:39,021 --> 00:01:41,240
+bits in total carry one letter.
+
+21
+00:01:41,840 --> 00:01:47,120
+Your turn. If I send the word HI, how many bits travel on the wire?
+
+22
+00:01:47,720 --> 00:01:52,720
+Your turn. Pause the video.
+
+23
+00:01:52,720 --> 00:01:56,160
+Two letters, ten bits each: 20.
+
+24
+00:01:57,260 --> 00:02:02,047
+There's no extra wire to say 'here comes the next bit'. Both sides count time on
+
+25
+00:02:02,047 --> 00:02:04,860
+their own, so they must agree on a speed first.
+
+26
+00:02:05,460 --> 00:02:12,260
+That speed is called the baud rate. Ours is 115,200 bits per second.
+
+27
+00:02:12,860 --> 00:02:19,020
+At 10 bits per letter, that's up to 11,520 letters every second.
+
+28
+00:02:19,620 --> 00:02:24,980
+You'll see this short code: 115200, 8, N, 1.
+
+29
+00:02:25,580 --> 00:02:31,100
+It means that speed, 8 data bits, no extra checking bit, and 1 stop bit.
+
+30
+00:02:32,200 --> 00:02:38,225
+Two classic problems. Strange symbols usually mean the speeds don't match. Check the
+
+31
+00:02:38,225 --> 00:02:40,520
+settings in your terminal first.
+
+32
+00:02:41,120 --> 00:02:46,232
+Nothing at all often means you opened the wrong port. A port is your computer's name
+
+33
+00:02:46,232 --> 00:02:48,240
+for the connection to one device.
+
+34
+00:02:49,340 --> 00:02:53,740
+Last riddle. Our program says hello once, when it starts.
+
+35
+00:02:54,340 --> 00:03:00,037
+You press Reset while your terminal is closed. Then you open it. Will you see the
+
+36
+00:03:00,037 --> 00:03:00,740
+old hello?
+
+37
+00:03:01,340 --> 00:03:06,340
+Your turn. Pause the video.
+
+38
+00:03:06,340 --> 00:03:11,469
+No. It flew past while nobody was listening. The terminal doesn't keep earlier
+
+39
+00:03:11,469 --> 00:03:14,100
+messages from before it opened the line.
+
+40
+00:03:14,700 --> 00:03:18,860
+So remember: open the terminal first, then press Reset.
+
+41
+00:03:19,960 --> 00:03:28,449
+PRINTF, UART, messenger, terminal. 10 bits per letter, at a speed both sides agree
+
+42
+00:03:28,449 --> 00:03:28,760
+on.
+
+43
+00:03:29,360 --> 00:03:32,800
+Next, your board will say your name. See you there.
+
